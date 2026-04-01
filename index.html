@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Contact Keeper</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <button id="themeToggle">🌙</button>
+    <div class="floating"></div>
+    <div class="floating"></div>
+    <div class="floating"></div>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-logo">Contact Keeper</h1>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">☰</button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+                <li><a href="#" id="logoutLink">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+    <div class="container">
+        <div class="hero-section">
+            <h1>Welcome to Contact Keeper</h1>
+            <p>Organize your contacts with ease. Secure, fast, and user-friendly.</p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <h3 id="totalContacts">0</h3>
+                    <p>Total Contacts</p>
+                </div>
+                <div class="stat">
+                    <h3>100%</h3>
+                    <p>Secure</p>
+                </div>
+                <div class="stat">
+                    <h3>24/7</h3>
+                    <p>Available</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="quick-actions">
+            <h2>Quick Actions</h2>
+            <div class="action-buttons">
+                <button onclick="document.getElementById('contactForm').scrollIntoView()">Add Contact</button>
+                <button onclick="document.getElementById('searchBar').focus()">Search Contacts</button>
+                <button id="googleSync">Sync with Google</button>
+            </div>
+        </div>
+        
+        <div class="search-container">
+            <input type="text" id="searchBar" placeholder="Search contacts...">
+        </div>
+        <div class="add-contact">
+            <h2>Add New Contact</h2>
+            <form id="contactForm">
+                <input type="text" id="name" placeholder="Name" required>
+                <input type="tel" id="mobile" placeholder="Mobile Number" required>
+                <input type="text" id="address" placeholder="Address (for Google Maps)" required title="This address will be used for Google Maps integration">
+                <div class="location-input">
+                    <input type="text" id="location" placeholder="GPS Coordinates (optional)" readonly title="Auto-filled when you click Get My Location">
+                    <button type="button" id="getLocationBtn" title="Get your current GPS coordinates">📍 Get My Location</button>
+                </div>
+                <input type="file" id="image" accept="image/*">
+                <button type="submit">Add Contact</button>
+            </form>
+        </div>
+        <div class="contacts-list">
+            <h2>Your Contacts</h2>
+            <ul id="contacts"></ul>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
